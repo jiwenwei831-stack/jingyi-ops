@@ -16,10 +16,19 @@ async function syncDoudian(data, token) {
   return { ok: true, mode: "authorized_adapter_ready" };
 }
 
+async function syncXiaohongshu(data, token) {
+  if (!token) return { ok: false, reason: "not_connected" };
+  // 小红书正式数据源通常来自专业号/蒲公英/聚光/千帆/第三方数据服务。
+  // 获得官方或服务商接口后，在这里映射笔记、互动、收藏、评论关键词和趋势数据。
+  data.meta.xiaohongshuLastSync = nowIso();
+  return { ok: true, mode: "authorized_adapter_ready" };
+}
+
 async function runSync(data, tokens) {
   const results = {
     douyin: await syncDouyin(data, tokens.douyin),
-    doudian: await syncDoudian(data, tokens.doudian)
+    doudian: await syncDoudian(data, tokens.doudian),
+    xiaohongshu: await syncXiaohongshu(data, tokens.xiaohongshu)
   };
   data.meta.updatedAt = nowIso();
   data.meta.sourceLabel = Object.values(results).some(item => item.ok)

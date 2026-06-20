@@ -2,7 +2,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
-const { buildAuthorizeUrl, exchangeCode, connectionStatus, readToken, removeToken, publicBaseUrl } = require("./lib/platforms");
+const { providers, buildAuthorizeUrl, exchangeCode, connectionStatus, readToken, removeToken, publicBaseUrl } = require("./lib/platforms");
 const { runSync } = require("./lib/sync");
 
 const root = __dirname;
@@ -59,6 +59,23 @@ function updateDemoMetrics(data) {
 }
 
 const oauthStates = new Map();
+const providerNames = Object.keys(providers);
+
+function providerFromPath(pathname, suffix) {
+  const parts = pathname.split("/").filter(Boolean);
+  const provider = parts[2];
+  return parts[0] === "api" && parts[1] === "auth" && parts[3] === suffix && providerNames.includes(provider)
+    ? provider
+    : null;
+}
+
+function connectionProviderFromPath(pathname) {
+  const parts = pathname.split("/").filter(Boolean);
+  const provider = parts[2];
+  return parts[0] === "api" && parts[1] === "connections" && providerNames.includes(provider)
+    ? provider
+    : null;
+}
 
 function redirect(response, location) {
   response.writeHead(302, { Location: location, "Cache-Control": "no-store" });
@@ -69,7 +86,8 @@ async function syncAll() {
   const data = readDashboard();
   const result = await runSync(data, {
     douyin: readToken("douyin"),
-    doudian: readToken("doudian")
+    doudian: readToken("doudian"),
+    xiaohongshu: readToken("xiaohongshu")
   });
   writeDashboard(result.data);
   return result;
@@ -128,14 +146,16 @@ const server = http.createServer(async (request, response) => {
         productionReady: publicBaseUrl().startsWith("https://")
       });
     }
-    if (request.method === "GET" && /^\/api\/auth\/(douyin|doudian)\/start$/.test(url.pathname)) {
-      const provider = url.pathname.split("/")[3];
+    const authStartProvider = providerFromPath(url.pathname, "start");
+    if (request.method === "GET" && authStartProvider) {
+      const provider = authStartProvider;
       const state = crypto.randomBytes(24).toString("hex");
       oauthStates.set(state, { provider, expiresAt: Date.now() + 10 * 60_000 });
       return redirect(response, buildAuthorizeUrl(provider, state));
     }
-    if (request.method === "GET" && /^\/api\/auth\/(douyin|doudian)\/callback$/.test(url.pathname)) {
-      const provider = url.pathname.split("/")[3];
+    const authCallbackProvider = providerFromPath(url.pathname, "callback");
+    if (request.method === "GET" && authCallbackProvider) {
+      const provider = authCallbackProvider;
       const state = url.searchParams.get("state");
       const code = url.searchParams.get("code");
       const record = oauthStates.get(state);
@@ -148,8 +168,9 @@ const server = http.createServer(async (request, response) => {
       await syncAll();
       return redirect(response, `/connections.html?status=${provider}_connected`);
     }
-    if (request.method === "DELETE" && /^\/api\/connections\/(douyin|doudian)$/.test(url.pathname)) {
-      const provider = url.pathname.split("/").pop();
+    const connectionProvider = connectionProviderFromPath(url.pathname);
+    if (request.method === "DELETE" && connectionProvider) {
+      const provider = connectionProvider;
       removeToken(provider);
       return json(response, 200, { ok: true });
     }

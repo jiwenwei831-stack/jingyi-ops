@@ -26,6 +26,15 @@ const providers = {
     authorizeUrl: () => process.env.DOUDIAN_AUTHORIZE_URL || "",
     tokenUrl: () => process.env.DOUDIAN_TOKEN_URL || "",
     scopes: () => process.env.DOUDIAN_SCOPES || ""
+  },
+  xiaohongshu: {
+    label: "小红书",
+    configured: () => configured("XIAOHONGSHU"),
+    clientKey: () => process.env.XIAOHONGSHU_CLIENT_KEY,
+    clientSecret: () => process.env.XIAOHONGSHU_CLIENT_SECRET,
+    authorizeUrl: () => process.env.XIAOHONGSHU_AUTHORIZE_URL || "",
+    tokenUrl: () => process.env.XIAOHONGSHU_TOKEN_URL || "",
+    scopes: () => process.env.XIAOHONGSHU_SCOPES || ""
   }
 };
 

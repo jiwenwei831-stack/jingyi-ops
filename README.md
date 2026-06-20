@@ -17,16 +17,19 @@ node server.js
 
 ### 平台授权准备
 
-复制 `.env.example` 中的变量到部署平台的安全环境变量。不要提交真实密钥到代码仓库。访问 `/connections.html` 查看抖音和抖店的配置、回调地址及连接状态。后端会以 AES-256-GCM 加密保存授权令牌，并在每天 07:30 尝试同步官方数据。
+复制 `.env.example` 中的变量到部署平台的安全环境变量。不要提交真实密钥到代码仓库。访问 `/connections.html` 查看抖音、抖店和小红书的配置、回调地址及连接状态。后端会以 AES-256-GCM 加密保存授权令牌，并在每天 07:30 尝试同步官方数据。
 
 正式域名规划为 `https://ops.grzoe.com`：
 
 ```text
 抖音回调：https://ops.grzoe.com/api/auth/douyin/callback
 抖店回调：https://ops.grzoe.com/api/auth/doudian/callback
+小红书回调：https://ops.grzoe.com/api/auth/xiaohongshu/callback
 隐私政策：https://ops.grzoe.com/privacy.html
 用户协议：https://ops.grzoe.com/terms.html
 ```
+
+小红书真实数据接入需要使用官方开放能力、专业号/商业化后台、蒲公英/聚光/千帆或合规第三方数据服务提供的接口与授权。不要在生产环境使用绕过登录、模拟用户行为或违反平台条款的抓取方式。
 
 项目包含 `Dockerfile` 与 `render.yaml`，可部署到支持长期运行和持久磁盘的容器服务。生产环境必须为 `website/data/` 配置持久存储，否则服务重启后授权令牌和审批状态可能丢失。
 

@@ -9,9 +9,12 @@ async function request(path, options) {
 }
 
 function renderCard(name, item) {
-  const description = name === "douyin"
-    ? "用于读取获批范围内的账号、作品和互动数据。"
-    : "用于读取获批范围内的订单、售后、商品与履约数据。";
+  const descriptions = {
+    douyin: "用于读取获批范围内的账号、作品、播放和互动数据。",
+    doudian: "用于读取获批范围内的订单、售后、商品与履约数据。",
+    xiaohongshu: "用于接入专业号、蒲公英/聚光/千帆或合规第三方服务提供的笔记、互动、收藏与趋势数据。"
+  };
+  const description = descriptions[name] || "用于读取获批范围内的平台数据。";
   let action = `<a href="/api/auth/${name}/start">连接${item.label}</a>`;
   if (!item.configured) action = `<button disabled>等待配置 App Key</button>`;
   if (item.connected) action = `<button data-disconnect="${name}">解除授权</button>`;
@@ -27,10 +30,11 @@ function renderCard(name, item) {
 async function load() {
   try {
     const data = await request("/api/connections");
+    const providers = Object.entries(data).filter(([name, item]) => item && item.callbackUrl && name !== "publicBaseUrl" && name !== "productionReady");
     readiness.textContent = data.productionReady
       ? `生产域名已就绪：${data.publicBaseUrl}`
       : `当前仍是本地开发地址：${data.publicBaseUrl}。正式平台授权需要公网 HTTPS 域名。`;
-    grid.innerHTML = renderCard("douyin", data.douyin) + renderCard("doudian", data.doudian);
+    grid.innerHTML = providers.map(([name, item]) => renderCard(name, item)).join("");
   } catch (error) {
     readiness.textContent = `无法读取连接状态：${error.message}`;
   }
@@ -39,7 +43,8 @@ async function load() {
 grid.addEventListener("click", async event => {
   const button = event.target.closest("[data-disconnect]");
   if (!button) return;
-  if (!confirm(`确定解除${button.dataset.disconnect === "douyin" ? "抖音" : "抖店"}授权吗？`)) return;
+  const labels = { douyin: "抖音", doudian: "抖店", xiaohongshu: "小红书" };
+  if (!confirm(`确定解除${labels[button.dataset.disconnect] || button.dataset.disconnect}授权吗？`)) return;
   await request(`/api/connections/${button.dataset.disconnect}`, { method: "DELETE" });
   await load();
 });
