@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="116" fill="#17130f"/>
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#d7c397" stroke-width="12"/>
+  <text x="256" y="288" fill="#d7c397" font-family="Georgia,serif" font-size="112" text-anchor="middle" letter-spacing="8">JY</text>
+</svg>

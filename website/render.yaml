@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: jingyi-ops
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: PUBLIC_BASE_URL
+        value: https://ops.grzoe.com
+      - key: TOKEN_ENCRYPTION_KEY
+        generateValue: true
+      - key: DOUYIN_CLIENT_KEY
+        sync: false
+      - key: DOUYIN_CLIENT_SECRET
+        sync: false
+      - key: DOUDIAN_CLIENT_KEY
+        sync: false
+      - key: DOUDIAN_CLIENT_SECRET
+        sync: false

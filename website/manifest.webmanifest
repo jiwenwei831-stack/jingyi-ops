@@ -1,0 +1,10 @@
+{
+  "name": "景奕 AI运营中台",
+  "short_name": "景奕AI",
+  "description": "趋势洞察、穿搭策划、视频审批与经营数据。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ec",
+  "theme_color": "#17130f",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

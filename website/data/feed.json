@@ -1,0 +1,106 @@
+{
+  "updatedAt": "2026-06-19T08:00:00+08:00",
+  "sourceNote": "今日女装趋势精选示例数据",
+  "items": [
+    {
+      "id": "topic-1",
+      "rank": 1,
+      "title": "今日女装穿搭热门视频",
+      "creator": "#女装穿搭",
+      "summary": "查看今日综合热度较高的女装穿搭内容与爆款单品。",
+      "recommendation": "覆盖面广，适合快速发现爆款单品",
+      "url": "https://www.douyin.com/search/%E5%A5%B3%E8%A3%85%E7%A9%BF%E6%90%AD?type=video",
+      "heatText": "热门"
+    },
+    {
+      "id": "topic-2",
+      "rank": 2,
+      "title": "清凉显瘦的夏日搭配",
+      "creator": "#夏季女装",
+      "summary": "连衣裙、防晒衫和轻薄通勤套装等当季内容。",
+      "recommendation": "当季需求强，适合关注高转化款式",
+      "url": "https://www.douyin.com/search/%E5%A4%8F%E5%AD%A3%E5%A5%B3%E8%A3%85?type=video",
+      "heatText": "当季"
+    },
+    {
+      "id": "topic-3",
+      "rank": 3,
+      "title": "高人气女装店铺上新",
+      "creator": "#女装店铺",
+      "summary": "聚合店铺新品展示、上身测评与店播热门切片。",
+      "recommendation": "更容易找到新品和潜力爆款",
+      "url": "https://www.douyin.com/search/%E5%A5%B3%E8%A3%85%E5%BA%97%E9%93%BA?type=video",
+      "heatText": "上新"
+    },
+    {
+      "id": "topic-4",
+      "rank": 4,
+      "title": "小个子显高搭配公式",
+      "creator": "#小个子穿搭",
+      "summary": "腰线、长度和比例调整等小个子实用搭配技巧。",
+      "recommendation": "人群清晰，实用性和转化率都很高",
+      "url": "https://www.douyin.com/search/%E5%B0%8F%E4%B8%AA%E5%AD%90%E7%A9%BF%E6%90%AD?type=video",
+      "heatText": "高收藏"
+    },
+    {
+      "id": "topic-5",
+      "rank": 5,
+      "title": "梨形身材显瘦指南",
+      "creator": "#梨形身材穿搭",
+      "summary": "针对胯宽、腿型等痛点的选款与搭配建议。",
+      "recommendation": "解决具体痛点，内容收藏价值高",
+      "url": "https://www.douyin.com/search/%E6%A2%A8%E5%BD%A2%E8%BA%AB%E6%9D%90%E7%A9%BF%E6%90%AD?type=video",
+      "heatText": "实用"
+    },
+    {
+      "id": "topic-6",
+      "rank": 6,
+      "title": "一周通勤穿搭灵感",
+      "creator": "#通勤女装",
+      "summary": "兼顾正式感与舒适度的办公室穿搭方案。",
+      "recommendation": "适合上班族，用户购买意图明确",
+      "url": "https://www.douyin.com/search/%E9%80%9A%E5%8B%A4%E5%A5%B3%E8%A3%85?type=video",
+      "heatText": "通勤"
+    },
+    {
+      "id": "topic-7",
+      "rank": 7,
+      "title": "松弛感法式搭配",
+      "creator": "#法式穿搭",
+      "summary": "简洁廓形、低饱和配色与轻复古单品趋势。",
+      "recommendation": "审美突出，适合寻找款式趋势",
+      "url": "https://www.douyin.com/search/%E6%B3%95%E5%BC%8F%E7%A9%BF%E6%90%AD?type=video",
+      "heatText": "氛围感"
+    },
+    {
+      "id": "topic-8",
+      "rank": 8,
+      "title": "视觉减重的搭配技巧",
+      "creator": "#显瘦穿搭",
+      "summary": "从版型、色彩到露肤度的显瘦方法合集。",
+      "recommendation": "标题吸引力强，容易发现实用爆款",
+      "url": "https://www.douyin.com/search/%E6%98%BE%E7%98%A6%E7%A9%BF%E6%90%AD?type=video",
+      "heatText": "显瘦"
+    },
+    {
+      "id": "topic-9",
+      "rank": 9,
+      "title": "夏日辣妹氛围感穿搭",
+      "creator": "#辣妹穿搭",
+      "summary": "短上衣、低腰元素和夏日高饱和搭配趋势。",
+      "recommendation": "年轻向内容集中，流行元素更新快",
+      "url": "https://www.douyin.com/search/%E8%BE%A3%E5%A6%B9%E7%A9%BF%E6%90%AD?type=video",
+      "heatText": "年轻向"
+    },
+    {
+      "id": "topic-10",
+      "rank": 10,
+      "title": "日常可穿的新中式",
+      "creator": "#新中式女装",
+      "summary": "将盘扣、提花和东方廓形融入日常衣橱。",
+      "recommendation": "风格辨识度高，适合寻找差异化款式",
+      "url": "https://www.douyin.com/search/%E6%96%B0%E4%B8%AD%E5%BC%8F%E5%A5%B3%E8%A3%85?type=video",
+      "heatText": "风格"
+    }
+  ]
+}

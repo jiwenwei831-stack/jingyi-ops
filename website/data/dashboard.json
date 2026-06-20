@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "mode": "demo",
+    "sourceLabel": "动态演示数据",
+    "updatedAt": "2026-06-20T07:24:05.350Z",
+    "lastSyncResults": {
+      "douyin": {
+        "ok": false,
+        "reason": "not_connected"
+      },
+      "doudian": {
+        "ok": false,
+        "reason": "not_connected"
+      }
+    }
+  },
+  "summary": {
+    "opportunityScore": 86,
+    "opportunityDelta": 7,
+    "bestOpportunity": "松弛感通勤",
+    "bestOpportunityNote": "搜索热度与收藏率同时上升",
+    "totalPlays": 2820591,
+    "playGrowth": 34.8,
+    "newFollowers": 4819,
+    "followerGrowth": 21.5,
+    "gmv": 126699,
+    "gmvGrowth": 18.2
+  },
+  "featureTrend": {
+    "category": "通勤",
+    "signal": "小红书上升",
+    "title": "“不费力的高级感”正在取代精致全套",
+    "description": "宽肩西装、真丝内搭与低饱和下装形成松弛的职场轮廓，核心不是堆叠品牌，而是比例和材质的克制。",
+    "plays": "1,842万",
+    "saveGrowth": "+63%",
+    "fit": "极高",
+    "heat": 98
+  },
+  "trends": [
+    {
+      "id": "trend-2",
+      "rank": 2,
+      "category": "晚宴",
+      "platform": "抖音",
+      "title": "明星同框，不抢戏才是真正高级",
+      "description": "低饱和礼服与单点珠宝成为晚宴合照高频公式",
+      "plays": "1,526万"
+    },
+    {
+      "id": "trend-3",
+      "rank": 3,
+      "category": "通勤",
+      "platform": "小红书",
+      "title": "衬衫不再塞满，半松弛轮廓走红",
+      "description": "用衣摆和腰线制造轻盈感，收藏率持续上升",
+      "plays": "1,308万"
+    },
+    {
+      "id": "trend-4",
+      "rank": 4,
+      "category": "约会",
+      "platform": "抖音",
+      "title": "温柔不是全身浅色，而是材质对比",
+      "description": "针织、真丝和硬挺包型形成精致层次",
+      "plays": "1,186万"
+    },
+    {
+      "id": "trend-5",
+      "rank": 5,
+      "category": "晚宴",
+      "platform": "小红书",
+      "title": "黑色礼服正在回归极简主义",
+      "description": "去除复杂装饰，以剪裁和体态成为视觉中心",
+      "plays": "1,052万"
+    },
+    {
+      "id": "trend-6",
+      "rank": 6,
+      "category": "通勤",
+      "platform": "抖音",
+      "title": "一件西装完成三种身份切换",
+      "description": "会议、下午茶与晚间聚会的低成本转换方案",
+      "plays": "986万"
+    },
+    {
+      "id": "trend-7",
+      "rank": 7,
+      "category": "约会",
+      "platform": "小红书",
+      "title": "法式轻复古从碎花转向结构感",
+      "description": "方领、收腰和低跟鞋重新定义约会氛围",
+      "plays": "913万"
+    }
+  ],
+  "outfits": [
+    {
+      "id": "outfit-1",
+      "scene": "VIC晚宴",
+      "name": "黑金极简",
+      "pieces": "丝绒礼服 · 单点钻饰",
+      "saved": false
+    },
+    {
+      "id": "outfit-2",
+      "scene": "品牌预览",
+      "name": "静奢套装",
+      "pieces": "奶油西装 · 真丝内搭",
+      "saved": false
+    },
+    {
+      "id": "outfit-3",
+      "scene": "明星同框",
+      "name": "克制红裙",
+      "pieces": "收腰长裙 · 无Logo手包",
+      "saved": false
+    },
+    {
+      "id": "outfit-4",
+      "scene": "商务午餐",
+      "name": "松弛通勤",
+      "pieces": "宽肩西装 · 直筒长裤",
+      "saved": false
+    },
+    {
+      "id": "outfit-5",
+      "scene": "约会晚餐",
+      "name": "柔光缎面",
+      "pieces": "吊带长裙 · 短款披肩",
+      "saved": false
+    },
+    {
+      "id": "outfit-6",
+      "scene": "艺术展览",
+      "name": "建筑廓形",
+      "pieces": "雕塑上衣 · 极简长裙",
+      "saved": false
+    },
+    {
+      "id": "outfit-7",
+      "scene": "下午茶",
+      "name": "轻法式",
+      "pieces": "针织开衫 · A字半裙",
+      "saved": false
+    },
+    {
+      "id": "outfit-8",
+      "scene": "机场出发",
+      "name": "贵妇休闲",
+      "pieces": "羊绒套装 · 大号托特",
+      "saved": false
+    },
+    {
+      "id": "outfit-9",
+      "scene": "慈善晚宴",
+      "name": "东方礼服",
+      "pieces": "新中式长裙 · 翡翠耳饰",
+      "saved": false
+    },
+    {
+      "id": "outfit-10",
+      "scene": "周末聚会",
+      "name": "精致丹宁",
+      "pieces": "短外套 · 高腰牛仔裤",
+      "saved": false
+    }
+  ],
+  "videos": [
+    {
+      "id": "video-1",
+      "symbol": "晚",
+      "title": "今晚去大牌VIC晚宴，我为什么没有选最贵的礼服？",
+      "concept": "结果前置＋三套试穿淘汰＋最终入场",
+      "category": "晚宴",
+      "duration": "28秒",
+      "approved": true
+    },
+    {
+      "id": "video-2",
+      "symbol": "星",
+      "title": "和明星同框，普通人最容易犯的三个穿搭错误",
+      "concept": "合照对比＋色彩关系＋珠宝克制",
+      "category": "晚宴",
+      "duration": "32秒",
+      "approved": true
+    },
+    {
+      "id": "video-3",
+      "symbol": "职",
+      "title": "月薪一万，怎样穿出不费力的职场高级感？",
+      "concept": "错误示范＋景奕改造＋三条公式",
+      "category": "通勤",
+      "duration": "26秒",
+      "approved": true
+    },
+    {
+      "id": "video-4",
+      "symbol": "包",
+      "title": "全身大牌为什么反而容易显得用力？",
+      "concept": "品牌叠加反例＋减法搭配实验",
+      "category": "观点",
+      "duration": "35秒",
+      "approved": true
+    },
+    {
+      "id": "video-5",
+      "symbol": "宴",
+      "title": "第一次参加品牌晚宴，礼仪比礼服更重要",
+      "concept": "准备清单＋现场动线＋合照礼仪",
+      "category": "晚宴",
+      "duration": "45秒",
+      "approved": false
+    },
+    {
+      "id": "video-6",
+      "symbol": "茶",
+      "title": "下午茶穿搭，精致和用力过猛只差这一步",
+      "concept": "三套对比＋适配场地解析",
+      "category": "约会",
+      "duration": "24秒",
+      "approved": false
+    },
+    {
+      "id": "video-7",
+      "symbol": "衣",
+      "title": "景奕用一件白衬衫切换三个高级场合",
+      "concept": "通勤＋晚餐＋品牌预览快速换装",
+      "category": "一衣多穿",
+      "duration": "30秒",
+      "approved": false
+    },
+    {
+      "id": "video-8",
+      "symbol": "奕",
+      "title": "景奕的一天：从选款到VIC晚宴",
+      "concept": "人物纪录＋审美判断＋晚宴成片",
+      "category": "人物",
+      "duration": "60秒",
+      "approved": false
+    },
+    {
+      "id": "video-9",
+      "symbol": "红",
+      "title": "红毯感礼服为什么不适合真实晚宴？",
+      "concept": "镜头效果与真实社交场景测试",
+      "category": "实验",
+      "duration": "38秒",
+      "approved": false
+    },
+    {
+      "id": "video-10",
+      "symbol": "贵",
+      "title": "真正的贵妇感，从来不是把价格穿在身上",
+      "concept": "价值观口播＋生活与穿搭蒙太奇",
+      "category": "观点",
+      "duration": "42秒",
+      "approved": false
+    }
+  ],
+  "analytics": {
+    "sevenDayPlays": 12760000,
+    "models": [
+      {
+        "name": "贵妇晚宴穿搭",
+        "score": 92
+      },
+      {
+        "name": "明星同框造型",
+        "score": 84
+      },
+      {
+        "name": "通勤改造",
+        "score": 77
+      },
+      {
+        "name": "单品三穿",
+        "score": 68
+      }
+    ]
+  },
+  "commerce": {
+    "date": "2026-06-19",
+    "gmv": 126699,
+    "orders": 1286,
+    "averageOrderValue": 100.04,
+    "shipped": 1042,
+    "pendingShipment": 244,
+    "refundAmount": 8892,
+    "refundRate": 6.91,
+    "withdrawable": 76420,
+    "exposure": 867000
+  }
+}
