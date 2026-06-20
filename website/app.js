@@ -111,15 +111,34 @@ function renderFeature() {
 
 function renderTrends() {
   if (isDemo()) {
-    $("#trendList").innerHTML = [
-      ["01", "抖音热门视频", "需要抖音开放平台或罗盘导出", "接入后显示真实标题、作者、链接和热度"],
-      ["02", "抖店成交内容", "需要抖店/罗盘经营数据", "接入后按播放、成交、引流效率排序"],
-      ["03", "小红书趋势", "需要第三方数据源或手动导出", "接入后显示收藏、评论关键词和爆款方向"],
-      ["04", "景奕内容建议", "基于真实数据二次生成", "接入后才会生成可执行脚本和穿搭选题"]
-    ].map(item => `
+    const demoTrends = [
+      {
+        rank: "01",
+        category: "显瘦穿搭",
+        title: "显瘦穿搭",
+        source: "需要抖音/小红书真实热门视频",
+        note: "接入后显示梨形、苹果型、小个子、腰线比例等高收藏选题，并按播放、收藏、评论热词排序。"
+      },
+      {
+        rank: "02",
+        category: "下午茶穿搭",
+        title: "下午茶穿搭",
+        source: "需要小红书笔记与抖音场景视频",
+        note: "接入后筛选精致但不夸张的轻法式、针织、半裙、低饱和套装，适合景奕做生活方式内容。"
+      },
+      {
+        rank: "03",
+        category: "晚宴穿搭",
+        title: "晚宴穿搭",
+        source: "需要品牌活动、晚宴、VIC场景数据",
+        note: "接入后聚焦明星同框、品牌晚宴、贵妇人生、珠宝克制和礼服剪裁，服务景奕高端KOL人设。"
+      }
+    ];
+    const data = state.filter === "全部" ? demoTrends : demoTrends.filter(item => item.category === state.filter);
+    $("#trendList").innerHTML = data.map(item => `
       <article class="trend-item trend-empty">
-        <div class="topline"><b>${item[0]}</b><span>等待接入</span></div>
-        <h4>${item[1]}</h4><p><strong>${item[2]}</strong><br>${item[3]}</p>
+        <div class="topline"><b>${item.rank}</b><span>${item.category} · 等待接入</span></div>
+        <h4>${item.title}</h4><p><strong>${item.source}</strong><br>${item.note}</p>
       </article>`).join("");
     return;
   }

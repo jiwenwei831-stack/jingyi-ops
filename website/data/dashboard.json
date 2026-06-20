@@ -2,7 +2,7 @@
   "meta": {
     "mode": "demo",
     "sourceLabel": "动态演示数据",
-    "updatedAt": "2026-06-20T07:24:05.350Z",
+    "updatedAt": "2026-06-20T10:00:22.880Z",
     "lastSyncResults": {
       "douyin": {
         "ok": false,
@@ -19,11 +19,11 @@
     "opportunityDelta": 7,
     "bestOpportunity": "松弛感通勤",
     "bestOpportunityNote": "搜索热度与收藏率同时上升",
-    "totalPlays": 2820591,
+    "totalPlays": 2865574,
     "playGrowth": 34.8,
-    "newFollowers": 4819,
+    "newFollowers": 4896,
     "followerGrowth": 21.5,
-    "gmv": 126699,
+    "gmv": 128720,
     "gmvGrowth": 18.2
   },
   "featureTrend": {
@@ -40,7 +40,7 @@
     {
       "id": "trend-2",
       "rank": 2,
-      "category": "晚宴",
+      "category": "晚宴穿搭",
       "platform": "抖音",
       "title": "明星同框，不抢戏才是真正高级",
       "description": "低饱和礼服与单点珠宝成为晚宴合照高频公式",
@@ -49,25 +49,25 @@
     {
       "id": "trend-3",
       "rank": 3,
-      "category": "通勤",
+      "category": "显瘦穿搭",
       "platform": "小红书",
-      "title": "衬衫不再塞满，半松弛轮廓走红",
-      "description": "用衣摆和腰线制造轻盈感，收藏率持续上升",
+      "title": "梨形身材不靠遮，靠上短下长重塑比例",
+      "description": "短外套、高腰直筒裤和深浅对比成为高收藏显瘦公式",
       "plays": "1,308万"
     },
     {
       "id": "trend-4",
       "rank": 4,
-      "category": "约会",
+      "category": "下午茶穿搭",
       "platform": "抖音",
-      "title": "温柔不是全身浅色，而是材质对比",
-      "description": "针织、真丝和硬挺包型形成精致层次",
+      "title": "下午茶不穿公主风，轻法式更显贵",
+      "description": "针织、真丝和硬挺小包形成精致但不费力的层次",
       "plays": "1,186万"
     },
     {
       "id": "trend-5",
       "rank": 5,
-      "category": "晚宴",
+      "category": "晚宴穿搭",
       "platform": "小红书",
       "title": "黑色礼服正在回归极简主义",
       "description": "去除复杂装饰，以剪裁和体态成为视觉中心",
@@ -76,19 +76,19 @@
     {
       "id": "trend-6",
       "rank": 6,
-      "category": "通勤",
+      "category": "下午茶穿搭",
       "platform": "抖音",
-      "title": "一件西装完成三种身份切换",
-      "description": "会议、下午茶与晚间聚会的低成本转换方案",
+      "title": "一件奶油西装完成下午茶到晚餐的切换",
+      "description": "用内搭、耳饰和包型变化制造轻正式感",
       "plays": "986万"
     },
     {
       "id": "trend-7",
       "rank": 7,
-      "category": "约会",
+      "category": "显瘦穿搭",
       "platform": "小红书",
-      "title": "法式轻复古从碎花转向结构感",
-      "description": "方领、收腰和低跟鞋重新定义约会氛围",
+      "title": "微胖女生穿裙子，腰线比裙长更重要",
+      "description": "方领、收腰和低跟鞋让显瘦逻辑更日常可复制",
       "plays": "913万"
     }
   ],
@@ -279,7 +279,7 @@
   },
   "commerce": {
     "date": "2026-06-19",
-    "gmv": 126699,
+    "gmv": 128720,
     "orders": 1286,
     "averageOrderValue": 100.04,
     "shipped": 1042,
