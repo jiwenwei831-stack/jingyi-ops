@@ -38,39 +38,48 @@
   },
   "trends": [
     {
+      "id": "trend-1",
+      "rank": 1,
+      "category": "通勤",
+      "platform": "小红书",
+      "title": "通勤不等于职业装，松弛西装正在上升",
+      "description": "宽肩西装、真丝内搭和直筒裤构成低成本高级通勤公式",
+      "plays": "1,842万"
+    },
+    {
       "id": "trend-2",
       "rank": 2,
-      "category": "晚宴穿搭",
+      "category": "高级",
       "platform": "抖音",
-      "title": "明星同框，不抢戏才是真正高级",
-      "description": "低饱和礼服与单点珠宝成为晚宴合照高频公式",
+      "title": "全身大牌不等于高级，克制才有记忆点",
+      "description": "去Logo、重材质、控比例成为高级感穿搭高频讨论",
       "plays": "1,526万"
     },
     {
       "id": "trend-3",
       "rank": 3,
-      "category": "显瘦穿搭",
+      "category": "时尚",
       "platform": "小红书",
-      "title": "梨形身材不靠遮，靠上短下长重塑比例",
-      "description": "短外套、高腰直筒裤和深浅对比成为高收藏显瘦公式",
+      "title": "低饱和色系继续走热，材质比颜色更重要",
+      "description": "真丝、羊绒、薄针织和挺括西装成为时尚博主高频组合",
       "plays": "1,308万"
     },
     {
       "id": "trend-4",
       "rank": 4,
-      "category": "下午茶穿搭",
+      "category": "女装穿搭",
       "platform": "抖音",
-      "title": "下午茶不穿公主风，轻法式更显贵",
-      "description": "针织、真丝和硬挺小包形成精致但不费力的层次",
+      "title": "女装穿搭从单品种草转向场景解决方案",
+      "description": "一衣多穿、场景切换和身材适配更容易获得收藏",
       "plays": "1,186万"
     },
     {
       "id": "trend-5",
       "rank": 5,
-      "category": "晚宴穿搭",
+      "category": "显瘦穿搭",
       "platform": "小红书",
-      "title": "黑色礼服正在回归极简主义",
-      "description": "去除复杂装饰，以剪裁和体态成为视觉中心",
+      "title": "梨形身材不靠遮，靠上短下长重塑比例",
+      "description": "短外套、高腰直筒裤和深浅对比成为高收藏显瘦公式",
       "plays": "1,052万"
     },
     {
@@ -85,10 +94,10 @@
     {
       "id": "trend-7",
       "rank": 7,
-      "category": "显瘦穿搭",
+      "category": "晚宴穿搭",
       "platform": "小红书",
-      "title": "微胖女生穿裙子，腰线比裙长更重要",
-      "description": "方领、收腰和低跟鞋让显瘦逻辑更日常可复制",
+      "title": "明星同框，不抢戏才是真正高级",
+      "description": "低饱和礼服与单点珠宝成为晚宴合照高频公式",
       "plays": "913万"
     }
   ],

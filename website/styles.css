@@ -147,7 +147,7 @@ main { padding: 0 clamp(24px, 4vw, 60px) 80px; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
 .section-head h2 { margin: 7px 0 7px; font: 35px "Songti SC", Georgia, serif; }
 .section-head p { max-width: 650px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
-.filter-group { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: #eeeae3; }
+.filter-group { display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 620px; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: #eeeae3; }
 .filter { padding: 7px 13px; color: var(--muted); border: 0; border-radius: 4px; background: transparent; font-size: 10px; cursor: pointer; }
 .filter.active { color: var(--ink); background: white; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
 
