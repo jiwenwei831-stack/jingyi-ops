@@ -42,10 +42,71 @@ async function requestBody(request) {
   let size = 0;
   for await (const chunk of request) {
     size += chunk.length;
-    if (size > 100_000) throw new Error("请求内容过大");
+    if (size > 1_000_000) throw new Error("请求内容过大");
     chunks.push(chunk);
   }
   return chunks.length ? JSON.parse(Buffer.concat(chunks).toString("utf8")) : {};
+}
+
+const trendCategories = new Set(["通勤", "时尚", "高级", "女装穿搭", "显瘦穿搭", "下午茶穿搭", "晚宴穿搭"]);
+
+function cleanText(value, maxLength = 160) {
+  return String(value ?? "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
+function normalizeTrend(item, index, timestamp) {
+  const category = cleanText(item.category || item.分类, 20);
+  const title = cleanText(item.title || item.标题 || item.content || item.内容, 90);
+  if (!title) throw new Error(`第 ${index + 1} 行缺少标题`);
+  return {
+    id: `import-${timestamp}-${index + 1}`,
+    rank: Number(item.rank || item.排名) || index + 1,
+    category: trendCategories.has(category) ? category : "女装穿搭",
+    platform: cleanText(item.platform || item.平台 || "真实数据", 24),
+    title,
+    description: cleanText(item.description || item.描述 || item.summary || item.简介 || "已导入真实平台数据，建议人工补充推荐理由。", 180),
+    plays: cleanText(item.plays || item.播放量 || item.heat || item.热度 || "已导入", 32),
+    url: cleanText(item.url || item.link || item.链接, 500),
+    creator: cleanText(item.creator || item.author || item.作者 || item.账号, 60)
+  };
+}
+
+function importTrends(rawTrends) {
+  if (!Array.isArray(rawTrends) || rawTrends.length === 0) {
+    throw new Error("请至少导入 1 条趋势数据");
+  }
+  if (rawTrends.length > 100) {
+    throw new Error("一次最多导入 100 条趋势数据");
+  }
+
+  const timestamp = Date.now();
+  const imported = rawTrends.map((item, index) => normalizeTrend(item, index, timestamp));
+  const data = readDashboard();
+  const now = new Date().toISOString();
+  const first = imported[0];
+
+  data.meta.mode = "imported";
+  data.meta.sourceLabel = "手动导入真实数据";
+  data.meta.updatedAt = now;
+  data.meta.importedAt = now;
+  data.meta.importedTrendCount = imported.length;
+  data.trends = imported;
+  data.featureTrend = {
+    category: first.category,
+    signal: `${first.platform}导入`,
+    title: first.title,
+    description: first.description,
+    plays: first.plays,
+    saveGrowth: "真实导入",
+    fit: "待评估",
+    heat: 100
+  };
+
+  writeDashboard(data);
+  return data;
 }
 
 function updateDemoMetrics(data) {
@@ -181,6 +242,10 @@ const server = http.createServer(async (request, response) => {
       const data = updateDemoMetrics(readDashboard());
       writeDashboard(data);
       return json(response, 200, data);
+    }
+    if (request.method === "POST" && url.pathname === "/api/import/trends") {
+      const body = await requestBody(request);
+      return json(response, 200, importTrends(body.trends));
     }
     if (request.method === "PATCH" && url.pathname.startsWith("/api/videos/")) {
       const id = url.pathname.split("/").pop();

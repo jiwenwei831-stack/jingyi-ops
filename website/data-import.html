@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17130f">
+  <title>导入真实数据 · 景奕AI运营中台</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./connections.css">
+  <style>
+    .import-card { display: grid; gap: 18px; }
+    .import-help { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .import-help code { padding: 2px 5px; color: var(--ink); background: #f1ece3; border-radius: 4px; }
+    .import-textarea {
+      width: 100%;
+      min-height: 300px;
+      padding: 16px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      resize: vertical;
+    }
+    .import-result {
+      min-height: 46px;
+      margin: 0;
+      padding: 13px;
+      color: #766a58;
+      background: #f3ede3;
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .template-grid article {
+      padding: 15px;
+      background: #fbfaf7;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .template-grid b { display: block; margin-bottom: 6px; font-size: 12px; }
+    .template-grid span { color: var(--muted); font-size: 10px; line-height: 1.6; }
+    @media(max-width: 800px) { .template-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="connections-page">
+  <main class="connections-shell">
+    <a class="back-link" href="/">← 返回运营中台</a>
+    <p class="section-index">REAL DATA IMPORT</p>
+    <h1>导入抖音 / 小红书真实数据</h1>
+    <p class="lead">这里不再生成演示数据。你从抖音罗盘、小红书后台或合规数据服务导出 CSV 后，粘贴进来，首页「今日趋势雷达」就会切换成真实导入数据。</p>
+
+    <section class="setup-card import-card">
+      <div>
+        <h2>趋势雷达 CSV</h2>
+        <p class="import-help">
+          支持列名：
+          <code>分类</code>、<code>平台</code>、<code>标题</code>、<code>描述</code>、<code>播放量</code>、<code>链接</code>、<code>作者</code>。
+          分类建议使用：通勤、时尚、高级、女装穿搭、显瘦穿搭、下午茶穿搭、晚宴穿搭。
+        </p>
+      </div>
+
+      <textarea id="trendCsv" class="import-textarea" spellcheck="false" placeholder="把 CSV 粘贴到这里，例如：
+分类,平台,标题,描述,播放量,链接,作者
+显瘦穿搭,抖音,梨形身材显瘦公式,高腰直筒裤和短外套的比例优化,128万,https://...,某某穿搭
+晚宴穿搭,小红书,品牌晚宴不抢戏穿搭,低饱和礼服和单点珠宝更适合合照,5.6万收藏,https://...,某某博主"></textarea>
+
+      <div class="connection-actions">
+        <button id="importTrends">导入趋势雷达</button>
+        <button id="fillTemplate" type="button" class="secondary-button">填入模板</button>
+      </div>
+
+      <pre id="importResult" class="import-result">等待导入。请不要在这里粘贴平台密码、Cookie 或 App Secret。</pre>
+    </section>
+
+    <section class="setup-card">
+      <h2>怎么拿到真实数据？</h2>
+      <div class="template-grid">
+        <article><b>抖音</b><span>从抖音罗盘、巨量算数、创作者中心或店铺后台导出与女装穿搭相关的视频/关键词数据。</span></article>
+        <article><b>小红书</b><span>从小红书专业号、蒲公英、聚光或合规数据服务导出笔记标题、互动量、链接、作者。</span></article>
+        <article><b>自动同步</b><span>等 grzoe.com / Render 上线 HTTPS 后，再填 App Key、Secret 和回调地址，走官方授权接口。</span></article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./data-import.js?v=1" defer></script>
+</body>
+</html>

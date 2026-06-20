@@ -9,6 +9,13 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 const number = value => new Intl.NumberFormat("zh-CN").format(value || 0);
 const money = value => `¥${number(Math.round(value || 0))}`;
 const isDemo = () => state.dashboard?.meta?.mode === "demo";
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  "\"": "&quot;",
+  "'": "&#39;"
+})[character]);
 
 async function api(path, options = {}) {
   const response = await fetch(path, {
@@ -172,11 +179,18 @@ function renderTrends() {
   }
   const all = state.dashboard.trends;
   const data = state.filter === "全部" ? all : all.filter(item => item.category === state.filter);
-  $("#trendList").innerHTML = data.map(item => `
-    <article class="trend-item">
-      <div class="topline"><b>${String(item.rank).padStart(2, "0")}</b><span>${item.platform} · ${item.category} · ${item.plays}</span></div>
-      <h4>${item.title}</h4><p>${item.description}</p>
-    </article>`).join("") || `<article class="trend-item"><h4>今日该分类暂无高置信趋势</h4><p>稍后自动更新。</p></article>`;
+  $("#trendList").innerHTML = data.map(item => {
+    const title = escapeHtml(item.title);
+    const titleHtml = item.url
+      ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${title}</a>`
+      : title;
+    const creator = item.creator ? ` · ${escapeHtml(item.creator)}` : "";
+    return `
+      <article class="trend-item">
+        <div class="topline"><b>${String(item.rank).padStart(2, "0")}</b><span>${escapeHtml(item.platform)} · ${escapeHtml(item.category)} · ${escapeHtml(item.plays)}${creator}</span></div>
+        <h4>${titleHtml}</h4><p>${escapeHtml(item.description)}</p>
+      </article>`;
+  }).join("") || `<article class="trend-item"><h4>今日该分类暂无高置信趋势</h4><p>稍后自动更新。</p></article>`;
 }
 
 function renderOutfits() {
