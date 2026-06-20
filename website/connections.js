@@ -1,5 +1,7 @@
 const grid = document.querySelector("#connectionGrid");
 const readiness = document.querySelector("#readiness");
+const syncNow = document.querySelector("#syncNow");
+const syncResult = document.querySelector("#syncResult");
 
 async function request(path, options) {
   const response = await fetch(path, options);
@@ -50,3 +52,22 @@ grid.addEventListener("click", async event => {
 });
 
 load();
+
+syncNow?.addEventListener("click", async () => {
+  syncNow.disabled = true;
+  syncResult.textContent = "正在同步平台数据…";
+  try {
+    const data = await request("/api/sync", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    const summary = Object.entries(data.results || {}).map(([name, result]) => {
+      const label = { douyin: "抖音", doudian: "抖店", xiaohongshu: "小红书" }[name] || name;
+      if (result.ok) return `${label}：已同步 ${result.count ?? 0} 条`;
+      return `${label}：${result.hint || result.reason || "未同步"}`;
+    }).join("；");
+    syncResult.textContent = summary || "暂无同步结果";
+    await load();
+  } catch (error) {
+    syncResult.textContent = `同步失败：${error.message}`;
+  } finally {
+    syncNow.disabled = false;
+  }
+});

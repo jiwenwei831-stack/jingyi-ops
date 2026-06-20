@@ -324,9 +324,11 @@ $("#refreshButton").addEventListener("click", async event => {
   button.classList.add("loading");
   button.disabled = true;
   try {
-    state.dashboard = await api("/api/refresh", { method: "POST", body: "{}" });
+    const result = await api("/api/sync", { method: "POST", body: "{}" });
+    state.dashboard = result.data;
     renderAll();
-    toast("后端已刷新今日动态数据");
+    const ok = Object.values(result.results || {}).some(item => item.ok);
+    toast(ok ? "已同步抖音 / 小红书真实数据" : "还缺平台授权或数据接口地址");
   } catch (error) {
     toast(`刷新失败：${error.message}`);
   } finally {

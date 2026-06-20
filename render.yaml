@@ -14,6 +14,8 @@ services:
         sync: false
       - key: DOUYIN_CLIENT_SECRET
         sync: false
+      - key: DOUYIN_DATA_URL
+        sync: false
       - key: DOUDIAN_CLIENT_KEY
         sync: false
       - key: DOUDIAN_CLIENT_SECRET
@@ -21,4 +23,6 @@ services:
       - key: XIAOHONGSHU_CLIENT_KEY
         sync: false
       - key: XIAOHONGSHU_CLIENT_SECRET
+        sync: false
+      - key: XIAOHONGSHU_DATA_URL
         sync: false

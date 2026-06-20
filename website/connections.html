@@ -12,12 +12,17 @@
     <h1>连接官方数据源</h1>
     <p class="lead">所有登录与授权都在平台官方页面完成。中台不会收集账号密码或验证码。</p>
     <div class="readiness" id="readiness">正在检查部署状态…</div>
+    <div class="connection-toolbar">
+      <button id="syncNow" type="button">立即同步抖音 / 小红书</button>
+      <span id="syncResult">等待连接平台。</span>
+    </div>
     <section class="connection-grid" id="connectionGrid"></section>
     <section class="setup-card">
       <h2>正式上线检查表</h2>
       <ol>
         <li>部署到公网 HTTPS 域名</li>
         <li>在服务器环境变量中配置 App Key / Secret</li>
+        <li>配置数据接口地址：<code>DOUYIN_DATA_URL</code>、<code>XIAOHONGSHU_DATA_URL</code></li>
         <li>将页面显示的回调地址登记到平台控制台</li>
         <li>在隐私政策中补充真实运营主体与联系方式</li>
         <li>由 moon738 和抖店管理员分别扫码授权</li>
