@@ -8,6 +8,7 @@ const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const number = value => new Intl.NumberFormat("zh-CN").format(value || 0);
 const money = value => `¥${number(Math.round(value || 0))}`;
+const isDemo = () => state.dashboard?.meta?.mode === "demo";
 
 async function api(path, options = {}) {
   const response = await fetch(path, {
@@ -33,8 +34,36 @@ function setText(selector, value) {
 
 function renderSummary() {
   const { meta, summary, commerce } = state.dashboard;
-  setText("#sourceStatus", meta.sourceLabel);
+  setText("#sourceStatus", isDemo() ? "未接入真实数据" : meta.sourceLabel);
   setText("#lastUpdated", `最后更新 ${formatUpdateTime(meta.updatedAt)}`);
+
+  const warning = $("#dataWarning");
+  if (warning) warning.hidden = !isDemo();
+
+  if (isDemo()) {
+    setText("#opportunityScore", "--");
+    setText("#opportunityDelta", "等待接入");
+    setText("#bestOpportunity", "真实数据未连接");
+    setText("#bestOpportunityNote", "请先完成抖音/抖店授权与部署，避免用演示数据做决策。");
+    setText("#metricPlays", "待接入");
+    setText("#metricPlayGrowth", "抖音授权后显示");
+    setText("#metricFollowers", "待接入");
+    setText("#metricFollowerGrowth", "账号授权后显示");
+    setText("#metricGmv", "待接入");
+    setText("#metricGmvGrowth", "抖店授权后显示");
+    setText("#commerceDate", "等待抖店数据");
+    setText("#commerceGmv", "待接入");
+    setText("#commerceOrders", "待接入");
+    setText("#commerceAov", "客单价待接入");
+    setText("#commerceShipped", "待接入");
+    setText("#commercePending", "待发货待接入");
+    setText("#commerceRefund", "待接入");
+    setText("#commerceRefundRate", "退款率待接入");
+    setText("#commerceWithdrawable", "待接入");
+    setText("#commerceExposure", "待接入");
+    return;
+  }
+
   setText("#opportunityScore", summary.opportunityScore);
   setText("#opportunityDelta", `较昨日 +${summary.opportunityDelta}`);
   setText("#bestOpportunity", summary.bestOpportunity);
@@ -58,6 +87,17 @@ function renderSummary() {
 }
 
 function renderFeature() {
+  if (isDemo()) {
+    setText("#featureCategory", "未接入");
+    setText("#featureSignal", "等待真实趋势源");
+    setText("#featureTitle", "趋势雷达需要抖音/小红书真实数据");
+    setText("#featureDescription", "当前只保留版面和流程。接入官方接口或每日自动导出后，这里会显示真实热门视频、作者、链接、播放、收藏和推荐理由。");
+    setText("#featurePlays", "待接入");
+    setText("#featureSaveGrowth", "待接入");
+    setText("#featureFit", "待计算");
+    setText("#featureHeat", "热度待接入");
+    return;
+  }
   const item = state.dashboard.featureTrend;
   setText("#featureCategory", item.category);
   setText("#featureSignal", item.signal);
@@ -70,6 +110,19 @@ function renderFeature() {
 }
 
 function renderTrends() {
+  if (isDemo()) {
+    $("#trendList").innerHTML = [
+      ["01", "抖音热门视频", "需要抖音开放平台或罗盘导出", "接入后显示真实标题、作者、链接和热度"],
+      ["02", "抖店成交内容", "需要抖店/罗盘经营数据", "接入后按播放、成交、引流效率排序"],
+      ["03", "小红书趋势", "需要第三方数据源或手动导出", "接入后显示收藏、评论关键词和爆款方向"],
+      ["04", "景奕内容建议", "基于真实数据二次生成", "接入后才会生成可执行脚本和穿搭选题"]
+    ].map(item => `
+      <article class="trend-item trend-empty">
+        <div class="topline"><b>${item[0]}</b><span>等待接入</span></div>
+        <h4>${item[1]}</h4><p><strong>${item[2]}</strong><br>${item[3]}</p>
+      </article>`).join("");
+    return;
+  }
   const all = state.dashboard.trends;
   const data = state.filter === "全部" ? all : all.filter(item => item.category === state.filter);
   $("#trendList").innerHTML = data.map(item => `
@@ -100,6 +153,15 @@ function renderVideos() {
 }
 
 function renderModels() {
+  if (isDemo()) {
+    $("#modelRows").innerHTML = `
+      <div class="model-row"><b>晚宴/明星同框</b><i><em style="width:0%"></em></i><strong>待接入</strong></div>
+      <div class="model-row"><b>通勤/显瘦改造</b><i><em style="width:0%"></em></i><strong>待接入</strong></div>
+      <div class="model-row"><b>直播引流切片</b><i><em style="width:0%"></em></i><strong>待接入</strong></div>
+    `;
+    setText("#sevenDayPlays", "待接入");
+    return;
+  }
   const models = state.dashboard.analytics.models;
   $("#modelRows").innerHTML = models.map(model => `
     <div class="model-row"><b>${model.name}</b><i><em style="width:${model.score}%"></em></i><strong>${model.score}</strong></div>
@@ -138,7 +200,7 @@ async function loadDashboard({ quiet = false } = {}) {
   try {
     state.dashboard = await api("/api/dashboard");
     renderAll();
-    if (!quiet) toast("动态数据已载入");
+    if (!quiet) toast(isDemo() ? "当前仍是演示流程，真实数据未接入" : "动态数据已载入");
   } catch (error) {
     setText("#sourceStatus", "数据服务离线");
     toast(`无法读取数据：${error.message}`);

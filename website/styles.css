@@ -97,6 +97,20 @@ main { padding: 0 clamp(24px, 4vw, 60px) 80px; }
 .hero h2 { margin: 15px 0 22px; font-family: "Songti SC", Georgia, serif; font-size: clamp(42px, 5.6vw, 75px); line-height: 1.05; letter-spacing: -.05em; font-weight: 500; }
 .hero h2 em { color: #d9c49c; font-weight: 400; }
 .hero-copy > p { max-width: 630px; margin: 0; color: #bcb3a8; font-size: 15px; line-height: 1.9; }
+.data-warning {
+  max-width: 680px;
+  display: grid;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  color: #eadfc8;
+  background: rgba(168, 75, 72, .18);
+  border: 1px solid rgba(215, 195, 151, .22);
+  border-left: 3px solid #d7c397;
+  border-radius: 8px;
+}
+.data-warning strong { font-size: 13px; }
+.data-warning span { color: #cfc3b3; font-size: 11px; line-height: 1.7; }
 .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 32px; }
 .primary-button {
   display: inline-flex; align-items: center; gap: 12px; padding: 13px 18px;
@@ -165,6 +179,8 @@ main { padding: 0 clamp(24px, 4vw, 60px) 80px; }
 .trend-item .topline b { color:var(--gold); font:italic 15px Georgia,serif; }
 .trend-item h4 { margin:13px 0 9px; font:15px/1.45 "Songti SC",serif; }
 .trend-item p { margin:0; color:var(--muted); font-size:10px; line-height:1.5; }
+.trend-empty { border-style: dashed; background: #fbfaf7; }
+.trend-empty p strong { color: var(--ink); font-weight: 600; }
 
 .outfit-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
 .outfit-card { position:relative; min-height:300px; overflow:hidden; background:#e4ded4; border:1px solid #d4cdc2; }

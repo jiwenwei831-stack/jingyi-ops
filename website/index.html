@@ -8,7 +8,7 @@
   <title>景奕 · AI运营中台</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
@@ -56,9 +56,13 @@
           <span class="hero-kicker">08:00 · 每日自动生成</span>
           <h2>让审美成为<br><em>可规模化的增长。</em></h2>
           <p>从百万播放趋势，到景奕的场景穿搭与视频脚本——AI先完成研究和初稿，人负责品味与最终决定。</p>
+          <div class="data-warning" id="dataWarning" hidden>
+            <strong>当前不是实时运营数据</strong>
+            <span>抖音、抖店、小红书还未完成官方授权接入；页面仅保留流程和内容框架。完成 GitHub/Render 部署后，再接 App Key、回调地址和自动同步任务。</span>
+          </div>
           <div class="hero-actions">
             <a class="primary-button" href="#studio">审核今日视频 <b id="pendingCount">6</b></a>
-            <a class="text-link" href="#trends">查看趋势报告 ↗</a>
+            <a class="text-link" href="/connections.html">去连接真实数据 ↗</a>
           </div>
         </div>
         <div class="hero-score">
@@ -208,6 +212,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js?v=5" defer></script>
+  <script src="./app.js?v=6" defer></script>
 </body>
 </html>
